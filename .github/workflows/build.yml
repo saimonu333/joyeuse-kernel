@@ -1,0 +1,28 @@
+name: Build Joyeuse SukiSU
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Kernel with SukiSU
+        uses: dabao1955/kernel_build_action@main
+        with:
+          kernel-url: https://github.com/xiaomi-sm6250-devs/android_kernel_xiaomi_sm6250
+          kernel-branch: lineage-22.2
+          config: vendor/xiaomi/miatoll_defconfig
+          arch: arm64
+          aosp-clang: true
+          aosp-gcc: true
+          ksu: true
+          ksu-install-script: https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh
+          ksu-version: main
+          anykernel3: true
+          release: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
